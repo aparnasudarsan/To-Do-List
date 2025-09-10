@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My ToDo List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzI4YTc0NSIvPgo8cGF0aCBkPSJNOSAxNkwxNCAyMUwyMyAxMiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #E8B4FF 0%, #D8A5FF 50%, #C896FF 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .todo-header {
+      text-align: center;
+      padding: 40px 0 30px 0;
+    }
+
+    .todo-title {
+      color: #7B4397;
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 0;
+    }
+
+    .main-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(123, 67, 151, 0.2);
+      border: none;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .add-task-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px 20px 0 0;
+      padding: 25px;
+    }
+
+    .task-input {
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 20px;
+      font-size: 16px;
+    }
+
+    .task-input:focus {
+      background: white;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+      border: none;
+      outline: none;
+    }
+
+    .add-btn {
+      background: #FF6B6B;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .add-btn:hover {
+      background: #FF5252;
+      transform: scale(1.1);
+    }
+
+    .tasks-container {
+      padding: 30px;
+      min-height: 300px;
+    }
+
+    .task-item {
+      background: var(--task-bg);
+      margin: 15px 0;
+      padding: 15px 20px;
+      border-radius: 15px;
+      border-left: 5px solid var(--task-accent);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .task-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .task-item.completed {
+      opacity: 0.7;
+      text-decoration: line-through;
+    }
+
+    /* Sticky note colors */
+    .task-yellow { --task-bg: #FFF9C4; --task-accent: #FFD54F; }
+    .task-pink { --task-bg: #FCE4EC; --task-accent: #F48FB1; }
+    .task-blue { --task-bg: #E3F2FD; --task-accent: #64B5F6; }
+    .task-green { --task-bg: #E8F5E8; --task-accent: #81C784; }
+    .task-purple { --task-bg: #F3E5F5; --task-accent: #BA68C8; }
+    .task-orange { --task-bg: #FFF3E0; --task-accent: #FFB74D; }
+
+    .task-actions {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .task-item:hover .task-actions {
+      opacity: 1;
+    }
+
+    .btn-task {
+      border: none;
+      border-radius: 20px;
+      padding: 5px 12px;
+      margin-left: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #999;
+      font-style: italic;
+      padding: 50px 20px;
+    }
+
+    @media (max-width: 768px) {
+      .todo-title {
+        font-size: 2rem;
+      }
+      .main-card {
+        margin: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container py-4">
+    <div class="todo-header">
+      <h1 class="todo-title">My ToDo List</h1>
+    </div>
+
+    <div class="card main-card">
+      <div class="add-task-section">
+        <div class="d-flex align-items-center gap-3">
+          <input type="text" id="taskInput" class="form-control task-input flex-grow-1" placeholder="Add a new task...">
+          <button class="btn add-btn" id="addTaskBtn">+</button>
+        </div>
+      </div>
+      
+      <div class="tasks-container">
+        <div id="taskList">
+          <div class="empty-state">
+            <p>No tasks yet. Add one above to get started! ✨</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- External JavaScript -->
+  <script src="To-Do-List.js"></script>
+
+</body>
+</html>
